@@ -1,0 +1,75 @@
+float[] precios = {
+67.52,67.75,67.90,67.85,67.97,66.87,69.77,71.27,
+71.30,71.15,71.20,71.49,70.77,70.85,70.75,72.10,
+73.20,74.80,77.50,79.70,82.10,85.40,91.90,92.60,
+96.40,100.40,99.80,99.03
+};
+
+String[] fechas = {
+"12Feb","13Feb","14Feb","15Feb","16Feb","17Feb","18Feb",
+"19Feb","20Feb","21Feb","22Feb","23Feb","24Feb","25Feb",
+"26Feb","27Feb","28Feb","1Mar","2Mar","3Mar","4Mar",
+"5Mar","6Mar","7Mar","8Mar","9Mar","10Mar","11Mar"
+};
+
+int margen = 100;
+
+void setup(){
+size(1400,600);
+background(255);
+dibujarGrafica();
+}
+
+void draw(){}
+
+void dibujarGrafica(){
+
+stroke(0);
+strokeWeight(2);
+
+line(margen,height-margen,width-margen,height-margen);
+line(margen,margen,margen,height-margen);
+
+stroke(0,120,255);
+strokeWeight(3);
+noFill();
+
+beginShape();
+
+for(int i=0;i<precios.length;i++){
+
+float x = map(i,0,precios.length-1,margen,width-margen);
+float y = map(precios[i],65,105,height-margen,margen);
+
+vertex(x,y);
+
+}
+
+endShape();
+
+textAlign(CENTER);
+textSize(11);
+
+for(int i=0;i<precios.length;i++){
+
+float x = map(i,0,precios.length-1,margen,width-margen);
+float y = map(precios[i],65,105,height-margen,margen);
+
+fill(255,0,0);
+circle(x,y,6);
+
+fill(0);
+text(nf(precios[i],0,2),x,y-10);
+
+pushMatrix();
+translate(x,height-margen+25);
+rotate(radians(45));
+text(fechas[i],0,0);
+popMatrix();
+
+}
+
+textSize(18);
+text("Precio del petróleo (12 Feb - 11 Mar)",width/2,40);
+
+}
